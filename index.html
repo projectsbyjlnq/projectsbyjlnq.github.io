@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roido</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Roido. New music on Spotify and YouTube.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Roido">
+<meta property="og:description" content="New music on Spotify and YouTube.">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--w:#fff;--g:#8c8c8c;--l:#262626;--pad:clamp(20px,4vw,56px);--pl:max(var(--pad),env(safe-area-inset-left,0px));--pr:max(var(--pad),env(safe-area-inset-right,0px));-webkit-text-size-adjust:100%;color-scheme:dark;
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-stretch:100%}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--k);color:var(--w);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.hidden{display:none!important}
+.pad{padding-left:var(--pl);padding-right:var(--pr)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top,0px)) var(--pr) 14px var(--pl);mix-blend-mode:difference;color:#fff;font-weight:600}
+nav .mk{font-stretch:62%;font-weight:900;font-size:1.5rem;letter-spacing:.01em;text-transform:uppercase}
+nav ul{display:flex;gap:clamp(18px,3vw,40px);list-style:none;margin:0;padding:0;align-items:center}
+nav li a{display:inline-block;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+nav li a:hover{border-color:#fff}
+@media(max-width:640px){nav{font-size:.92rem}nav ul{gap:16px}nav .mk{font-size:1.3rem}}
+
+/* hero */
+.hero{padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:clamp(40px,7vw,96px)}
+.wm-box{overflow:hidden;padding:0 var(--pr) 0 var(--pl)}
+#wm{display:block;margin:0;white-space:nowrap;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.01em;
+  padding-top:.04em;transform:translateY(105%);animation:up 1.1s cubic-bezier(.16,1,.3,1) .1s forwards;width:max-content}
+@keyframes up{to{transform:none}}
+.row{display:grid;gap:36px;margin-top:clamp(28px,5vw,64px);align-items:end}
+@media(min-width:820px){.row{grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px)}}
+.k{color:var(--g);margin:0 0 14px;font-weight:500}
+h2.t{margin:0;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,10vw,7.5rem);line-height:.9;letter-spacing:-.005em}
+.meta{color:var(--g);margin:18px 0 32px;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font-weight:600;border:1.5px solid var(--w);transition:background .2s,color .2s}
+.b.f{background:var(--w);color:var(--k)}
+@media(hover:hover){.b.f:hover{background:var(--k);color:var(--w)}.b.o:hover{background:var(--w);color:var(--k)}}
+.b:active{opacity:.7}
+.cover{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end;background:#111;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.cover .ph{position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,#fff 0 2px,#000 2px 11px);}
+.cover .ph::after{content:"";position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+@media(max-width:819px){
+  .cover{justify-self:stretch;max-width:none;order:-1}
+  .row{margin-top:20px;gap:28px}
+  .btns{flex-direction:column}
+  .b{width:100%}
+  .meta{margin:14px 0 26px}
+  .rel{grid-template-columns:1fr}
+  .rel .go{grid-column:1;grid-row:auto;margin-top:8px}
+  .rel .go a{padding:6px 0}
+  .lnk small{font-size:.9rem}
+}
+@media(max-width:380px){.lnk{flex-direction:column;align-items:flex-start;gap:2px}}
+
+/* inverted listen section */
+.inv{background:var(--w);color:var(--k);padding-top:clamp(56px,9vw,128px);padding-bottom:clamp(56px,9vw,128px)}
+.inv h2{margin:0 0 40px;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,8vw,6rem);line-height:.9}
+.players{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.players{grid-template-columns:1fr 1fr}}
+.players iframe{width:100%;border:0;display:block;background:#eee}
+.spf{height:352px}.ytf{aspect-ratio:16/9}
+
+/* releases + links */
+.sec{padding-top:clamp(56px,9vw,128px)}
+.sec h2{margin:0;padding:0 var(--pr) 28px var(--pl);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,8vw,6rem);line-height:.9}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--l)}
+.list li{border-bottom:1px solid var(--l)}
+.rel{display:grid;gap:6px 24px;padding:22px var(--pr) 22px var(--pl);align-items:center;grid-template-columns:1fr auto;transition:background .2s,color .2s}
+.rel:active{background:#1a1a1a}
+@media(hover:hover){.rel:hover{background:var(--w);color:var(--k)}.rel:hover .d{color:#555}.lnk:hover{color:var(--w);padding-left:calc(var(--pl) + 16px)}}
+.rel .n{font-stretch:75%;font-weight:800;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.05}
+.rel .d{color:var(--g);grid-column:1;font-size:.98rem}
+.rel .go{grid-column:2;grid-row:1/3;display:flex;gap:20px;font-weight:600}
+.rel .go a{border-bottom:1.5px solid currentColor}
+.lnk{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(14px,2.2vw,26px) var(--pr) clamp(14px,2.2vw,26px) var(--pl);
+  font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,9.5vw,8rem);line-height:1;color:var(--g);transition:color .2s,padding-left .35s cubic-bezier(.16,1,.3,1)}
+.lnk small{font-stretch:100%;font-weight:500;text-transform:none;font-size:1rem;letter-spacing:0}
+.lnk:active{color:var(--w)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(56px,9vw,128px);padding-top:28px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--l);color:var(--g);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){#wm{animation:none;transform:none}html{scroll-behavior:auto}.lnk,.rel,.b{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="mk" href="#top">Roido</a>
+  <ul>
+    <li class="opt"><a href="#listen" id="nL">Listen</a></li>
+    <li class="opt"><a href="#releases" id="nR">Releases</a></li>
+    <li><a href="#links">Follow</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wm-box"><h1 id="wm">Roido</h1></div>
+    <div class="row pad">
+      <div>
+        <p class="k" id="kick"></p>
+        <h2 class="t" id="title"></h2>
+        <p class="meta" id="meta"></p>
+        <div class="btns" id="btns"></div>
+      </div>
+      <div class="cover" id="cover"></div>
+    </div>
+  </header>
+
+  <section class="inv pad hidden" id="listen">
+    <h2>Listen</h2>
+    <div class="players" id="players"></div>
+  </section>
+
+  <section class="sec hidden" id="releases">
+    <h2>Releases</h2>
+    <ul class="list" id="rel"></ul>
+  </section>
+
+  <section class="sec" id="links">
+    <h2>Follow</h2>
+    <div class="list" id="lk"></div>
+  </section>
+</main>
+
+<footer class="pad">
+  <span>© <span id="yr"></span> <span id="who"></span></span>
+  <span>music.roido.me</span>
+</footer>
+
+<script>
+/* ============ EDIT THIS BLOCK ONLY ============
+   An empty "" link is hidden. Put your square cover image next to this file as cover.jpg. */
+var SITE = {
+  artist: "Roido",
+
+  links: {
+    spotify:   "https://open.spotify.com/user/31xnalxey56g55h3uxi3447gmu2m?si=8559ce2fa0c140a2",
+    youtube:   "",
+    instagram: "",
+    tiktok:    "",
+    facebook:  ""
+  },
+
+  // Your newest release. Leave title empty until it is out.
+  latest: {
+    title:   "",           // e.g. "Midnight Drive"
+    type:    "Single",     // Single, Album track, EP, Album
+    date:    "",           // e.g. "December 2026"
+    cover:   "cover.jpg",
+    spotify: "",           // https://open.spotify.com/track/...
+    youtube: ""            // https://www.youtube.com/watch?v=...
+  },
+
+  // Older releases, newest first.
+  releases: [
+    // { title: "Song name", type: "Single", date: "2026", spotify: "", youtube: "" }
+  ]
+};
+/* ============ END EDIT BLOCK ============ */
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function ext(a){a.target="_blank";a.rel="noopener";return a}
+  function spE(u){var m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/);return m?"https://open.spotify.com/embed/"+m[1]+"/"+m[2]:""}
+  function ytE(u){var m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?"https://www.youtube.com/embed/"+m[1]:""}
+
+  var L=SITE.latest,has=!!L.title;
+  document.title=SITE.artist;
+  $("wm").textContent=SITE.artist;
+  $("who").textContent=SITE.artist;
+  $("yr").textContent=new Date().getFullYear();
+
+  /* wordmark fills the width */
+  function fit(){var w=$("wm"),box=w.parentNode;w.style.fontSize="100px";
+    var cs=getComputedStyle(box),avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    w.style.fontSize=(100*avail/w.getBoundingClientRect().width)+"px"}
+  fit();window.addEventListener("resize",fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  /* hero */
+  $("kick").textContent=has?"Latest release":"First release";
+  $("title").textContent=has?L.title:"Coming soon";
+  $("meta").textContent=has?[L.type,L.date].filter(Boolean).join(", "):"The first song is on its way. Follow to hear it first.";
+  var b=$("btns");
+  if(has&&L.spotify)b.appendChild(ext(Object.assign(mk("a","b f","Listen on Spotify"),{href:L.spotify})));
+  if(has&&L.youtube)b.appendChild(ext(Object.assign(mk("a","b o","Watch on YouTube"),{href:L.youtube})));
+  if(!b.children.length){
+    if(SITE.links.spotify)b.appendChild(ext(Object.assign(mk("a","b f","Follow on Spotify"),{href:SITE.links.spotify})));
+    if(SITE.links.youtube)b.appendChild(ext(Object.assign(mk("a","b o","Subscribe on YouTube"),{href:SITE.links.youtube})));
+  }
+  var c=$("cover");c.appendChild(mk("div","ph"));
+  if(has&&L.cover){var im=new Image();im.alt=L.title+" cover art";im.onload=function(){c.innerHTML="";c.appendChild(im)};im.src=L.cover}
+
+  /* players */
+  var p=$("players"),se=has&&L.spotify?spE(L.spotify):"",ye=has&&L.youtube?ytE(L.youtube):"";
+  if(se){var s=mk("iframe","spf");s.src=se;s.loading="lazy";s.allow="encrypted-media";s.title="Spotify player";p.appendChild(s)}
+  if(ye){var y=mk("iframe","ytf");y.src=ye;y.loading="lazy";y.allowFullscreen=true;y.title="YouTube player";p.appendChild(y)}
+  if(se||ye)$("listen").classList.remove("hidden");else{var n=$("nL");if(n)n.parentNode.remove()}
+
+  /* releases */
+  if(SITE.releases.length){
+    var r=$("rel");
+    SITE.releases.forEach(function(x){
+      var li=mk("li"),row=mk("div","rel",'<span class="n">'+esc(x.title)+'</span><span class="d">'+esc([x.type,x.date].filter(Boolean).join(", "))+'</span>'),go=mk("span","go");
+      [["spotify","Spotify"],["youtube","YouTube"]].forEach(function(k){if(x[k[0]])go.appendChild(ext(Object.assign(mk("a","",k[1]),{href:x[k[0]]})))});
+      row.appendChild(go);li.appendChild(row);r.appendChild(li)});
+    $("releases").classList.remove("hidden");
+  }else{var m=$("nR");if(m)m.parentNode.remove()}
+
+  /* follow links */
+  var defs=[["spotify","Spotify","Stream"],["youtube","YouTube","Watch"],["instagram","Instagram","Follow"],["tiktok","TikTok","Follow"],["facebook","Facebook","Follow"]],lk=$("lk");
+  defs.forEach(function(d){var u=SITE.links[d[0]];if(!u)return;
+    lk.appendChild(ext(Object.assign(mk("a","lnk",d[1]+"<small>"+d[2]+"</small>"),{href:u})))});
+})();
+</script>
+</body>
+</html>
